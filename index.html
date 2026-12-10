@@ -1,498 +1,1307 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TautKarya.id — Jasa Pembuatan Mini-Website & Bio Link UMKM</title>
-  <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-light: #2563eb;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* NAVBAR */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .brand-badge {
-      background: var(--primary);
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .btn-owner {
-      background: #eff6ff;
-      color: var(--primary);
-      border: 1.5px solid #bfdbfe;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-owner:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-owner.logged-in {
-      background: #dcfce7;
-      color: #166534;
-      border-color: #86efac;
-    }
-
-    /* HERO SECTION */
-    .hero {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 48px 20px 64px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: 2.5rem;
-      line-height: 1.2;
-      color: var(--text);
-      margin-bottom: 16px;
-      font-weight: 800;
-    }
-
-    .hero h1 span {
-      color: var(--primary-light);
-    }
-
-    .hero p {
-      font-size: 1.08rem;
-      color: var(--muted);
-      margin-bottom: 28px;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      padding: 13px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      font-size: 0.98rem;
-      transition: background 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-light);
-    }
-
-    .btn-secondary {
-      background: #fff;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      padding: 13px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
-
-    .stat-item strong {
-      display: block;
-      font-size: 1.3rem;
-      color: var(--primary);
-    }
-
-    .stat-item span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    /* PHONE SIMULATOR */
-    .demo-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .demo-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      background: #e2e8f0;
-      padding: 5px;
-      border-radius: 12px;
-    }
-
-    .demo-tab {
-      border: none;
-      background: transparent;
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .demo-tab.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-
-    .phone-frame {
-      width: 320px;
-      background: #0f172a;
-      padding: 12px;
-      border-radius: 34px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
-    }
-
-    .phone-screen {
-      background: #ffffff;
-      border-radius: 24px;
-      overflow: hidden;
-      min-height: 490px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .phone-banner {
-      padding: 24px 18px 18px;
-      color: #fff;
-      text-align: center;
-      transition: background 0.3s;
-    }
-
-    .phone-avatar {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.22);
-      margin: 0 auto 10px;
-      display: grid;
-      place-items: center;
-      font-size: 1.6rem;
-      font-weight: 800;
-      border: 2px solid rgba(255,255,255,0.6);
-    }
-
-    .phone-banner h3 {
-      font-size: 1.1rem;
-      margin-bottom: 4px;
-    }
-
-    .phone-banner p {
-      font-size: 0.8rem;
-      opacity: 0.92;
-      margin: 0;
-      color: #fff;
-    }
-
-    .phone-body {
-      padding: 14px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: #f8fafc;
-    }
-
-    .phone-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .phone-card-info h4 {
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-
-    .phone-card-info span {
-      font-size: 0.78rem;
-      color: var(--primary-light);
-      font-weight: 700;
-    }
-
-    .btn-mini-wa {
-      background: var(--success);
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .phone-footer {
-      text-align: center;
-      font-size: 0.72rem;
-      color: var(--muted);
-      padding: 10px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-    }
-
-    /* SECTIONS GENERAL */
-    section.block {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 56px 20px;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 40px;
-    }
-
-    .section-head h2 {
-      font-size: 1.9rem;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-    }
-
-    /* PRICING / PACKAGES */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .price-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .price-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
-    }
-
-    .price-card.featured {
-      border-color: var(--primary-light);
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
-    }
-
-    .badge-top {
-      position: absolute;
-      top: -13px;
-      right: 20px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .price-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 6px;
-    }
-
-    .price-amount {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 10px 0 16px;
-    }
-
-    .price-amount small {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .feature-list {
-      list-style: none;
-      margin-bottom: 24px;
-      flex: 1;
-    }
-
-    .feature-list li {
-      padding: 7px 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .feature-list li::before {
-      content: "✓ ";
-      color: var(--success);
-      font-weight: 800;
-    }
-
-    /* OWNER / ADMIN PANEL */
-    #ownerPanel {
-      display: none;
-      background: #eff6ff;
-      border-top: 2px solid #93c5fd;
-      border-bottom: 2px solid #93c5fd;
-      padding: 36px 20px;
-    }
-
-    .owner-container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .owner-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .owner-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .admin-box {
-      background: #fff;
-      border: 1px solid #bfdbfe;
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .admin-box h4 {
-      color: var(--primary);
-      margin-bottom: 14px;
-      font-size: 1.05rem;
-    }
-
-    .form-group {
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fakih Tech Service — Solusi Cepat Perbaikan Laptop & Jaringan</title>
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --primary-light: #2563EB;
+            --primary-soft: #EFF6FF;
+            --accent: #0EA5E9;
+            --success: #16A34A;
+            --success-soft: #DCFCE7;
+            --warning: #D97706;
+            --dark: #0F172A;
+            --text: #334155;
+            --muted: #64748B;
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --border: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-text h1 {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--dark);
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary-light);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-soft);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+        }
+
+        .btn-success:hover {
+            background: #15803D;
+        }
+
+        .btn-email {
+            background: #0284C7;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+        }
+
+        .btn-email:hover {
+            background: #0369A1;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #1D4ED8 100%);
+            color: #fff;
+            padding: 56px 20px 64px;
+        }
+
+        .hero-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #E0F2FE;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #CBD5E1;
+            margin-bottom: 24px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 20px;
+            color: #38BDF8;
+        }
+
+        .stat-item span {
+            font-size: 12px;
+            color: #CBD5E1;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .hero-card h3 {
+            font-size: 16px;
+            margin-bottom: 14px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tag-v2 {
+            background: #22C55E;
+            color: #052E16;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-list li {
+            background: rgba(15, 23, 42, 0.45);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .check-icon {
+            color: #4ADE80;
+            font-weight: 800;
+        }
+
+        /* Main Sections */
+        section {
+            padding: 52px 20px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 36px;
+        }
+
+        .section-header span {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-light);
+        }
+
+        .section-header h3 {
+            font-size: 28px;
+            color: var(--dark);
+            font-weight: 800;
+            margin: 6px 0 10px;
+        }
+
+        .section-header p {
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        /* Service Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .service-card.popular {
+            border: 2px solid var(--primary-light);
+            background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 35%);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 16px;
+            background: var(--primary-light);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .service-card h4 {
+            font-size: 17px;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .service-card p {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .price-box {
+            border-top: 1px dashed var(--border);
+            padding-top: 14px;
+            margin-top: auto;
+        }
+
+        .price-old {
+            font-size: 12px;
+            color: #94A3B8;
+            text-decoration: line-through;
+        }
+
+        .price-now {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .price-now small {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        /* Booking & Simulator Grid */
+        .order-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .card-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .card-panel h4 {
+            font-size: 19px;
+            color: var(--dark);
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            color: var(--dark);
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        .checkbox-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--primary-soft);
+            border: 1px solid #BFDBFE;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-card input {
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-card div strong {
+            display: block;
+            font-size: 13.5px;
+            color: var(--primary);
+        }
+
+        .checkbox-card div span {
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        /* Channel Selector */
+        .channel-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .channel-option {
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            background: #fff;
+        }
+
+        .channel-option.selected-wa {
+            border-color: var(--success);
+            background: #F0FDF4;
+        }
+
+        .channel-option.selected-email {
+            border-color: #0284C7;
+            background: #F0F9FF;
+        }
+
+        .channel-option input {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+        }
+
+        .channel-option div strong {
+            display: block;
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        .channel-option div span {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .submit-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        /* Summary Box */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            padding: 14px 0;
+        }
+
+        .status-tracker {
+            margin-top: 20px;
+            background: #F1F5F9;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .status-tracker h5 {
+            font-size: 13.5px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .step-item.active {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #CBD5E1;
+        }
+
+        .step-item.active .step-dot {
+            background: var(--success);
+            box-shadow: 0 0 0 4px var(--success-soft);
+        }
+
+        /* Testimonials */
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .testi-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .stars {
+            color: #F59E0B;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .testi-card p {
+            font-size: 13.5px;
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .testi-author strong {
+            display: block;
+            font-size: 13.5px;
+            color: var(--dark);
+        }
+
+        .testi-author span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Modal Receipt */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 18px;
+            max-width: 490px;
+            width: 100%;
+            padding: 26px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.2s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .receipt-badge {
+            display: inline-block;
+            background: var(--success-soft);
+            color: var(--success);
+            font-weight: 800;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .receipt-details {
+            background: #F8FAFC;
+            border: 1px dashed #94A3B8;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 14px 0;
+            font-size: 13px;
+        }
+
+        .receipt-details div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            gap: 12px;
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: #94A3B8;
+            padding: 32px 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        @media (max-width: 820px) {
+            .hero-container, .order-layout, .form-row-2, .channel-grid, .submit-actions, .modal-actions {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                display: none;
+            }
+            .hero h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <div class="brand-logo">FT</div>
+                <div class="brand-text">
+                    <h1>Fakih Tech Service</h1>
+                    <span>IT Support & Laptop Care • Bogor</span>
+                </div>
+            </a>
+            <nav>
+                <a href="#layanan">Katalog Layanan</a>
+                <a href="#pesan">Pesan Servis</a>
+                <a href="#testimoni">Validasi Pengguna</a>
+            </nav>
+            <a href="#pesan" class="btn btn-primary">Pesan Servis</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <div>
+                <div class="badge-pill">⚡ Versi Final 2.0 • Hasil Iterasi Uji Coba Pelanggan</div>
+                <h2>Solusi Cepat & Terpercaya Perbaikan Laptop, Software & Jaringan Anda</h2>
+                <p>Laptop lemot saat deadline tugas atau kerja? Nikmati layanan servis transparan, bergaransi 14 hari, gratis cek kerusakan, serta antar-jemput gratis di wilayah Tanah Sareal & Kota Bogor.</p>
+                <div class="hero-actions">
+                    <a href="#pesan" class="btn btn-success">🚀 Coba Simulasi Booking Sekarang</a>
+                    <a href="#layanan" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.4);">Lihat Daftar Harga</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>4,88 / 5,0</strong>
+                        <span>Skor Kepuasan Uji Coba</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>14 Hari</strong>
+                        <span>Garansi Resmi Servis</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>Gratis 3 km</strong>
+                        <span>Antar-Jemput Unit</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <h3>Keunggulan Pembaruan Sistem <span class="tag-v2">MVP v2.0</span></h3>
+                <ul class="feature-list">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div><strong>Paket Bundling "Siap Ngebut"</strong><br>Instal Ulang OS + Cleaning & Ganti Pasta hemat Rp10.000.</div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div><strong>Jaminan Backup Data Aman</strong><br>Opsi pencadangan file penting sebelum instalasi ulang sistem.</div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div><strong>Antar-Jemput Radius 3 km</strong><br>Praktis untuk pelajar, staf kantor kecamatan, & warga sekitar.</div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div><strong>Gratis Diagnosa Awal</strong><br>Cek kerusakan tanpa biaya sebelum Anda menyetujui perbaikan.</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Layanan -->
+    <section id="layanan">
+        <div class="container">
+            <div class="section-header">
+                <span>Katalog Layanan & Harga Transparan</span>
+                <h3>Pilih Paket Perawatan Perangkat Anda</h3>
+                <p>Klik tombol <strong>"Pilih Layanan Ini"</strong> pada kartu di bawah untuk langsung menghitung estimasi biaya dan membuat tiket pesanan.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon">💿</div>
+                        <h4>Instal Ulang OS & Aplikasi</h4>
+                        <p>Instalasi Windows 10/11 bersih, driver lengkap, Office, browser, dan optimasi startup agar bebas lemot.</p>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-now">Rp 50.000 <small>/ unit</small></span>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="pilihLayanan('Instal Ulang OS & Aplikasi', 50000)">Pilih Layanan Ini</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Bundling Iterasi) -->
+                <div class="service-card popular">
+                    <div class="popular-badge">🔥 Paling Laris (Hasil Iterasi)</div>
+                    <div>
+                        <div class="service-icon">⚡</div>
+                        <h4>Paket Bundling "Siap Ngebut"</h4>
+                        <p>Kombinasi lengkap Instal Ulang OS + Pembersihan Debu Kipas + Ganti Thermal Paste baru agar suhu adem & kencang.</p>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-old">Normal Rp 125.000</span>
+                        <span class="price-now">Rp 115.000 <small>/ paket</small></span>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="pilihLayanan('Paket Bundling Siap Ngebut', 115000)">Pilih Paket Bundling</button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon">❄️</div>
+                        <h4>Cleaning & Ganti Pasta</h4>
+                        <p>Pembersihan debu heatsink/kipas internal dan penggantian thermal paste berkualitas untuk mengatasi overheat.</p>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-now">Rp 75.000 <small>/ unit</small></span>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="pilihLayanan('Cleaning & Ganti Pasta', 75000)">Pilih Layanan Ini</button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon">🌐</div>
+                        <h4>Setup Jaringan Wi-Fi / LAN</h4>
+                        <p>Konfigurasi router Wi-Fi rumah/kantor UMKM, crimping kabel UTP, perluasan jangkauan sinyal, dan keamanan jaringan.</p>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-now">Rp 100.000 <small>/ titik</small></span>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="pilihLayanan('Setup Jaringan Wi-Fi / LAN', 100000)">Pilih Layanan Ini</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Pemesanan Interaktif (UPGRADED: Direct WhatsApp & Email) -->
+    <section id="pesan" style="background: #EFF6FF;">
+        <div class="container">
+            <div class="section-header">
+                <span>Pemesanan Langsung Terintegrasi (MVP v2.0)</span>
+                <h3>Formulir Pemesanan & Kirim Order Langsung</h3>
+                <p>Pesanan otomatis terformat rapi dan langsung terkirim ke <strong>WhatsApp (0857-7108-2319)</strong> atau <strong>Email (abdulbasitalpakih@gmail.com)</strong>.</p>
+            </div>
+
+            <div class="order-layout">
+                <!-- Form -->
+                <div class="card-panel">
+                    <h4>1. Isi Data Pelanggan & Keluhan</h4>
+                    <form id="bookingForm" onsubmit="prosesPesanan(event)">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="nama">Nama Lengkap Pelanggan</label>
+                                <input type="text" id="nama" class="form-control" placeholder="Contoh: Ibu Ratna / Raka" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="noHp">No. WhatsApp Pelanggan</label>
+                                <input type="tel" id="noHp" class="form-control" placeholder="Contoh: 0812xxxxxxxx" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="layananSelect">Pilih Jenis Layanan</label>
+                            <select id="layananSelect" class="form-control" onchange="updateRingkasan()">
+                                <option value="Paket Bundling Siap Ngebut|115000">Paket Bundling "Siap Ngebut" — Rp 115.000</option>
+                                <option value="Instal Ulang OS & Aplikasi|50000">Instal Ulang OS & Aplikasi — Rp 50.000</option>
+                                <option value="Cleaning & Ganti Pasta|75000">Cleaning & Ganti Pasta — Rp 75.000</option>
+                                <option value="Setup Jaringan Wi-Fi / LAN|100000">Setup Jaringan Wi-Fi / LAN — Rp 100.000</option>
+                                <option value="Gratis Diagnosa Awal|0">Cek Kerusakan / Diagnosa Awal — Rp 0 (Gratis)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="perangkat">Tipe Laptop & Keluhan</label>
+                                <input type="text" id="perangkat" class="form-control" placeholder="Contoh: Asus VivoBook - Lemot" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="alamat">Alamat / Lokasi Penjemputan</label>
+                                <input type="text" id="alamat" class="form-control" placeholder="Contoh: Tanah Sareal / Bogor" required>
+                            </div>
+                        </div>
+
+                        <label class="checkbox-card">
+                            <input type="checkbox" id="backupCheck" checked onchange="updateRingkasan()">
+                            <div>
+                                <strong>✓ Konfirmasi Backup Data Penting (Gratis s.d. 30 GB)</strong>
+                                <span>Teknisi akan mencadangkan folder Dokumen, Desktop, & Unduhan sebelum instalasi ulang.</span>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-card">
+                            <input type="checkbox" id="antarJemputCheck" checked onchange="updateRingkasan()">
+                            <div>
+                                <strong>✓ Layanan Antar-Jemput Unit (Gratis Radius 3 km Tanah Sareal)</strong>
+                                <span>Unit dijemput ke lokasi rumah/kantor dan diantar kembali setelah selesai uji kelayakan.</span>
+                            </div>
+                        </label>
+
+                        <div class="form-group">
+                            <label for="promoInput">Kode Promo Referral (Opsional)</label>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="promoInput" class="form-control" placeholder="Ketik: FAKIH10">
+                                <button type="button" class="btn btn-outline" onclick="terapkanPromo()">Pakai</button>
+                            </div>
+                            <small id="promoMsg" style="color: var(--success); font-weight: 600; display: none; margin-top: 4px;">Kode FAKIH10 aktif! Diskon Rp 10.000 diterapkan.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pilih Tujuan Pengiriman Pesanan Langsung:</label>
+                            <div class="channel-grid">
+                                <label class="channel-option selected-wa" id="optWa" onclick="pilihChannel('wa')">
+                                    <input type="radio" name="channel" value="wa" checked>
+                                    <div>
+                                        <strong>💬 WhatsApp Teknisi</strong>
+                                        <span>0857-7108-2319 (Respon Cepat)</span>
+                                    </div>
+                                </label>
+                                <label class="channel-option" id="optEmail" onclick="pilihChannel('email')">
+                                    <input type="radio" name="channel" value="email">
+                                    <div>
+                                        <strong>✉️ Email Resmi</strong>
+                                        <span>abdulbasitalpakih@gmail.com</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btnSubmitUtama" class="btn btn-success" style="width: 100%; padding: 13px; font-size: 15px;">
+                            💬 Buat Tiket & Kirim ke WhatsApp (0857-7108-2319)
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Live Summary & Tracking -->
+                <div class="card-panel">
+                    <h4>2. Ringkasan Estimasi Biaya & Pelacakan</h4>
+                    <div class="summary-row">
+                        <span>Layanan Dipilih</span>
+                        <strong id="sumLayanan">Paket Bundling Siap Ngebut</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Biaya Dasar Jasa</span>
+                        <span id="sumHarga">Rp 115.000</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Backup Data Aman</span>
+                        <span id="sumBackup" style="color: var(--success); font-weight: 700;">Aktif (Gratis)</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Antar-Jemput Radius 3 km</span>
+                        <span id="sumAntar" style="color: var(--success); font-weight: 700;">Aktif (Gratis)</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Diskon Referral</span>
+                        <span id="sumDiskon" style="color: var(--success);">- Rp 0</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total Estimasi Bayar</span>
+                        <span id="sumTotal">Rp 115.000</span>
+                    </div>
+
+                    <div class="status-tracker">
+                        <h5>Simulasi Status Pengerjaan Real-Time (Klik untuk uji):</h5>
+                        <div class="steps" id="statusSteps">
+                            <div class="step-item active" onclick="setStep(0)" style="cursor:pointer;">
+                                <span class="step-dot"></span> 1. Tiket Dibuat & Unit Dijemput Teknisi
+                            </div>
+                            <div class="step-item" onclick="setStep(1)" style="cursor:pointer;">
+                                <span class="step-dot"></span> 2. Backup Data & Diagnosa Komponen
+                            </div>
+                            <div class="step-item" onclick="setStep(2)" style="cursor:pointer;">
+                                <span class="step-dot"></span> 3. Proses Instalasi / Cleaning & Uji Performa
+                            </div>
+                            <div class="step-item" onclick="setStep(3)" style="cursor:pointer;">
+                                <span class="step-dot"></span> 4. Selesai, Bergaransi 14 Hari & Siap Diantar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni Hasil Validasi LKPD 5 -->
+    <section id="testimoni">
+        <div class="container">
+            <div class="section-header">
+                <span>Hasil Uji Coba Lapangan (LKPD 5)</span>
+                <h3>Dipercaya oleh Pelajar, Staf Instansi & Warga</h3>
+                <p>Skor kepuasan rata-rata <strong>4,88 / 5,00 (97,5%)</strong> dari pengujian prototipe langsung.</p>
+            </div>
+
+            <div class="testi-grid">
+                <div class="testi-card">
+                    <div class="stars">★★★★★ (5/5)</div>
+                    <p>"Alurnya jelas dan tidak ribet. Fitur konfirmasi backup data bikin tenang karena banyak file kerja penting di laptop kantor."</p>
+                    <div class="testi-author">
+                        <strong>Ibu Ratna (38 th)</strong>
+                        <span>Staf Administrasi Kantor Kecamatan</span>
+                    </div>
+                </div>
+
+                <div class="testi-card">
+                    <div class="stars">★★★★★ (5/5)</div>
+                    <p>"Harga paket bundling-nya pas banget buat kantong pelajar. Laptop jadi enteng dan adem lagi buat ngerjain tugas."</p>
+                    <div class="testi-author">
+                        <strong>Raka Pratama (17 th)</strong>
+                        <span>Pelajar SMK Kelas XII</span>
+                    </div>
+                </div>
+
+                <div class="testi-card">
+                    <div class="stars">★★★★★ (5/5)</div>
+                    <p>"Sangat terbantu dengan layanan antar-jemput gratis radius 3 km karena saya tidak sempat keluar toko saat jam ramai."</p>
+                    <div class="testi-author">
+                        <strong>Pak Hendra (42 th)</strong>
+                        <span>Pemilik Usaha UMKM / Wiraswasta</span>
+                    </div>
+                </div>
+
+                <div class="testi-card">
+                    <div class="stars">★★★★☆ (4.5/5)</div>
+                    <p>"Daftar harganya transparan dari awal, tidak takut kena biaya tambahan tiba-tiba seperti di tempat servis biasa."</p>
+                    <div class="testi-author">
+                        <strong>Dinda Amelia (20 th)</strong>
+                        <span>Mahasiswi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Fakih Tech Service</strong> — Proyek Akhir Individu (PjBL) Kelas XII TJKT</p>
+        <p style="margin-top: 4px;">Founder: Muhammad Fakih • Area Layanan: Tanah Sareal, Kota Bogor • WA: 0857-7108-2319 • Email: abdulbasitalpakih@gmail.com</p>
+    </footer>
+
+    <!-- Modal Tiket Berhasil + Tombol Kirim Ulang WA / Email -->
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal-box">
+            <span class="receipt-badge">✓ TIKET SERVIS BERHASIL DIBUAT</span>
+            <h3 style="color: var(--dark); font-size: 20px;">Fakih Tech Service — E-Ticket</h3>
+            <p style="font-size: 13px; color: var(--muted);">Pesanan otomatis diteruskan ke teknisi. Anda juga dapat mengirim ulang via WhatsApp atau Email di bawah ini:</p>
+
+            <div class="receipt-details">
+                <div><span>No. Tiket:</span> <strong id="mTicket">#FTS-2026</strong></div>
+                <div><span>Pelanggan:</span> <strong id="mNama">-</strong></div>
+                <div><span>No. WA Pelanggan:</span> <strong id="mNoHp">-</strong></div>
+                <div><span>Perangkat:</span> <strong id="mPerangkat">-</strong></div>
+                <div><span>Alamat:</span> <strong id="mAlamat">-</strong></div>
+                <div><span>Layanan:</span> <strong id="mLayanan">-</strong></div>
+                <div><span>Backup Data:</span> <strong id="mBackup">-</strong></div>
+                <div><span>Antar-Jemput:</span> <strong id="mAntar">-</strong></div>
+                <div style="border-top: 1px solid #CBD5E1; padding-top: 8px; margin-top: 8px; font-size: 15px;">
+                    <span>Total Estimasi:</span> <strong id="mTotal" style="color: var(--primary);">-</strong>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <a id="btnKirimWa" href="#" target="_blank" class="btn btn-success">💬 Kirim via WhatsApp</a>
+                <a id="btnKirimEmail" href="#" class="btn btn-email">✉️ Kirim via Email</a>
+            </div>
+            <button class="btn btn-outline" style="width: 100%;" onclick="tutupModal()">Tutup & Kembali ke Halaman</button>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_WA = "6285771082319";
+        const ADMIN_EMAIL = "abdulbasitalpakih@gmail.com";
+        let diskonAktif = 0;
+        let selectedChannel = "wa";
+
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+
+        function pilihChannel(ch) {
+            selectedChannel = ch;
+            const optWa = document.getElementById('optWa');
+            const optEmail = document.getElementById('optEmail');
+            const btnSubmit = document.getElementById('btnSubmitUtama');
+
+            if (ch === 'wa') {
+                optWa.classList.add('selected-wa');
+                optEmail.classList.remove('selected-email');
+                optWa.querySelector('input').checked = true;
+                btnSubmit.className = 'btn btn-success';
+                btnSubmit.innerHTML = '💬 Buat Tiket & Kirim ke WhatsApp (0857-7108-2319)';
+            } else {
+                optEmail.classList.add('selected-email');
+                optWa.classList.remove('selected-wa');
+                optEmail.querySelector('input').checked = true;
+                btnSubmit.className = 'btn btn-email';
+                btnSubmit.innerHTML = '✉️ Buat Tiket & Kirim ke Email (abdulbasitalpakih@gmail.com)';
+            }
+        }
+
+        function pilihLayanan(nama, harga) {
+            const select = document.getElementById('layananSelect');
+            const targetVal = nama + '|' + harga;
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === targetVal) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            updateRingkasan();
+            document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function terapkanPromo() {
+            const kode = document.getElementById('promoInput').value.trim().toUpperCase();
+            const msg = document.getElementById('promoMsg');
+            if (kode === 'FAKIH10') {
+                diskonAktif = 10000;
+                msg.style.display = 'block';
+                msg.style.color = '#16A34A';
+                msg.textContent = '✓ Kode FAKIH10 aktif! Diskon Rp 10.000 diterapkan.';
+            } else {
+                diskonAktif = 0;
+                msg.style.display = 'block';
+                msg.style.color = '#DC2626';
+                msg.textContent = 'Kode tidak valid. Coba ketik: FAKIH10';
+            }
+            updateRingkasan();
+        }
+
+        function updateRingkasan() {
+            const val = document.getElementById('layananSelect').value.split('|');
+            const namaLayanan = val[0];
+            const hargaDasar = parseInt(val[1], 10);
+
+            const isBackup = document.getElementById('backupCheck').checked;
+            const isAntar = document.getElementById('antarJemputCheck').checked;
+
+            const potongan = hargaDasar > 0 ? Math.min(diskonAktif, hargaDasar) : 0;
+            const total = hargaDasar - potongan;
+
+            document.getElementById('sumLayanan').textContent = namaLayanan;
+            document.getElementById('sumHarga').textContent = formatRupiah(hargaDasar);
+            document.getElementById('sumBackup').textContent = isBackup ? 'Aktif (Gratis)' : 'Tidak Perlu';
+            document.getElementById('sumBackup').style.color = isBackup ? '#16A34A' : '#64748B';
+            document.getElementById('sumAntar').textContent = isAntar ? 'Aktif (Gratis)' : 'Antar Sendiri';
+            document.getElementById('sumAntar').style.color = isAntar ? '#16A34A' : '#64748B';
+            document.getElementById('sumDiskon').textContent = '- ' + formatRupiah(potongan);
+            document.getElementById('sumTotal').textContent = formatRupiah(total);
+        }
+
+        function setStep(idx) {
+            const items = document.querySelectorAll('#statusSteps .step-item');
+            items.forEach((el, i) => {
+                if (i <= idx) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
+
+        function prosesPesanan(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value.trim();
+            const noHp = document.getElementById('noHp').value.trim();
+            const perangkat = document.getElementById('perangkat').value.trim();
+            const alamat = document.getElementById('alamat').value.trim();
+            const val = document.getElementById('layananSelect').value.split('|');
+            const namaLayanan = val[0];
+            const hargaDasar = parseInt(val[1], 10);
+            const potongan = hargaDasar > 0 ? Math.min(diskonAktif, hargaDasar) : 0;
+            const total = hargaDasar - potongan;
+
+            const isBackup = document.getElementById('backupCheck').checked;
+            const isAntar = document.getElementById('antarJemputCheck').checked;
+            const randomCode = '#FTS-' + Math.floor(1000 + Math.random() * 9000);
+
+            const txtBackup = isBackup ? 'Ya (Gratis s.d. 30 GB)' : 'Tidak';
+            const txtAntar = isAntar ? 'Ya (Gratis Radius 3 km)' : 'Antar Sendiri';
+            const txtTotal = formatRupiah(total);
+
+            // Isi Modal Struk
+            document.getElementById('mTicket').textContent = randomCode;
+            document.getElementById('mNama').textContent = nama;
+            document.getElementById('mNoHp').textContent = noHp;
+            document.getElementById('mPerangkat').textContent = perangkat;
+            document.getElementById('mAlamat').textContent = alamat;
+            document.getElementById('mLayanan').textContent = namaLayanan;
+            document.getElementById('mBackup').textContent = txtBackup;
+            document.getElementById('mAntar').textContent = txtAntar;
+            document.getElementById('mTotal').textContent = txtTotal;
+
+            // Format Pesan WhatsApp
+            const pesanWa =
+`Halo *Fakih Tech Service*, saya ingin memesan layanan servis:
+
+*No. Tiket:* ${randomCode}
+*Nama:* ${nama}
+*No. HP:* ${noHp}
+*Perangkat & Keluhan:* ${perangkat}
+*Alamat / Lokasi:* ${alamat}
+*Layanan:* ${namaLayanan}
+*Backup Data:* ${txtBackup}
+*Antar-Jemput:* ${txtAntar}
+*Total Estimasi:* ${txtTotal}
+
+Mohon konfirmasi jadwal pengerjaannya. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesanWa)}`;
+
+            // Format Pesan Email
+            const emailSubject = `Order Servis Baru ${randomCode} - ${nama} (${namaLayanan})`;
+            const emailBody =
+`Halo Fakih Tech Service,
+
+Berikut detail pesanan servis perangkat saya:
+
+No. Tiket         : ${randomCode}
+Nama Pelanggan    : ${nama}
+No. WhatsApp      : ${noHp}
+Perangkat/Keluhan : ${perangkat}
+Alamat / Lokasi   : ${alamat}
+Layanan Dipilih   : ${namaLayanan}
+Backup Data       : ${txtBackup}
+Antar-Jemput      : ${txtAntar}
+Total Estimasi    : ${txtTotal}
+
+Mohon konfirmasi jadwal penjemputan/pengerjaan.
+Terima kasih.`;
+
+            const emailUrl = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+            document.getElementById('btnKirimWa').href = waUrl;
+            document.getElementById('btnKirimEmail').href = emailUrl;
+
+            // Tampilkan Struk Modal
+            document.getElementById('receiptModal').classList.add('show');
+
+            // Otomatis buka channel yang dipilih
+            if (selectedChannel === 'wa') {
+                window.open(waUrl, '_blank');
+            } else {
+                window.location.href = emailUrl;
+            }
+        }
+
+        function tutupModal() {
+            document.getElementById('receiptModal').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
